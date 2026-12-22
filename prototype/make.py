@@ -1,4 +1,5 @@
 """สร้างต้นแบบ 7 หน้า (และหน้าบทความภาษาอังกฤษ) บนโครง HTML ของ OJS 3.3: python3 make.py"""
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -6,7 +7,10 @@ NAME, NAME_EN = 'วารสารจิตเวชและสุขภาพ
 ISSUE = 'ปีที่ 1 ฉบับที่ 1 (2570): กรกฎาคม – กันยายน 2570'
 NAV = [('issue.html', 'ฉบับปัจจุบัน'), ('about.html', 'เกี่ยวกับวารสาร'), ('board.html', 'กองบรรณาธิการ'),
        ('policy.html', 'จริยธรรมและคำแนะนำผู้เขียน')]
-d = lambda s: f'<span class="draft">{s}</span>'   # ข้อความที่กองบรรณาธิการต้องยืนยัน
+TO_CONFIRM = []
+def d(s):   # ข้อความที่กองบรรณาธิการต้องยืนยัน รวมไว้ใน CONFIRM.md
+    if s not in TO_CONFIRM: TO_CONFIRM.append(s)
+    return s
 
 ARTICLES = [('นิพนธ์ต้นฉบับ', [
   ('ผลของการติดตามเยี่ยมบ้านต่อการกินยาต่อเนื่องของผู้ป่วยจิตเภทในชุมชน (บทความตัวอย่าง)', 'ผู้นิพนธ์ ก, ผู้นิพนธ์ ข, ผู้นิพนธ์ ค', '1–12'),
@@ -25,19 +29,24 @@ def sidebar(lang_links=''):
 <li><a href="policy.html#guideline">คำแนะนำผู้เขียน</a></li><li><a href="#">แม่แบบบทความ (Word)</a></li><li><a href="#">แบบรับรองการส่งบทความ</a></li></ul></div></div>
 </div>'''
 
+# ภาพถ่ายโรงพยาบาลแบบมีมิติบนหน้าแรก ถ้า JavaScript หรือ WebGL ใช้ไม่ได้ styleSheet.css แสดงภาพนิ่งแทน
+STAGE = '''<div class="jl-hero-actions"><a class="jl-hero-main" href="issue.html">อ่านฉบับปัจจุบัน</a><a href="submit.html">ส่งบทความ</a></div>
+<div class="jl-stage" role="group" aria-label="ภาพถ่ายมุมสูงของโรงพยาบาลจิตเวชเลยราชนครินทร์"><div class="jl-stage-tools"><button type="button" data-turn="left" aria-label="ขยับมุมมองไปทางซ้าย">←</button><button type="button" data-time>ดูยามเย็น</button><button type="button" data-turn="right" aria-label="ขยับมุมมองไปทางขวา">→</button></div></div>'''
+
 def page(fname, title, main, lang='th', cls='page', side=None):
+    is_home = fname == 'index.html'
     nav = ''.join(f'<li><a href="{h}"{" aria-current=page" if h == fname else ""}>{t}</a></li>' for h, t in NAV)
     html = f'''<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <title>ต้นแบบ: {title} | {NAME}</title>
 <link rel="stylesheet" href="assets/ojs-base.css"><link rel="stylesheet" href="styleSheet.css"><link rel="stylesheet" href="assets/proto.css"></head>
-<body dir="ltr"><div class="proto-bar" lang="th">ต้นแบบเพื่อพิจารณา ไม่ใช่เว็บไซต์ทางการ ข้อมูลในหน้าเป็นตัวอย่าง แถบเหลืองคือข้อความที่กองบรรณาธิการต้องยืนยัน</div>
+<body dir="ltr"{' class="pkp_page_index"' if is_home else ""}><div class="proto-bar" lang="th">ต้นแบบเพื่อพิจารณา ไม่ใช่เว็บไซต์ทางการ ข้อมูลในหน้าเป็นตัวอย่าง</div>
 <div class="pkp_structure_page">
 <header class="pkp_structure_head" id="headerNavigationContainer" lang="th">
 <nav class="cmp_skip_to_content" aria-label="ลิงก์ข้าม"><a href="#pkp_content_main">ข้ามไปที่เนื้อหาหลัก</a></nav>
 <div class="pkp_head_wrapper">
 <div class="pkp_site_name_wrapper"><button class="pkp_site_nav_toggle" aria-expanded="false"><span>เปิดเมนู</span></button>
-<div class="pkp_site_name"><a href="index.html" class="is_text">{NAME}<small lang="en">{d(NAME_EN)}</small></a></div></div>
+<div class="pkp_site_name"><a href="index.html" class="is_text">{NAME}<small lang="en">{d(NAME_EN)}</small></a></div>{STAGE if is_home else ""}</div>
 <nav class="pkp_site_nav_menu" aria-label="เมนูเว็บไซต์"><div class="pkp_navigation_primary_row"><div class="pkp_navigation_primary_wrapper">
 <ul id="navigationPrimary" class="pkp_navigation_primary pkp_nav_list">{nav}</ul>
 <div class="pkp_navigation_search_wrapper"><a href="#" class="pkp_search pkp_search_desktop">ค้นหา</a></div></div></div>
@@ -47,7 +56,7 @@ def page(fname, title, main, lang='th', cls='page', side=None):
 {main}
 </div></main>{side or sidebar()}</div>
 <div class="pkp_structure_footer_wrapper" lang="th"><footer class="pkp_structure_footer"><div class="pkp_footer_content"><strong>{NAME}</strong><br>โรงพยาบาลจิตเวชเลยราชนครินทร์ กรมสุขภาพจิต กระทรวงสาธารณสุข<br>{'ติดต่อกองบรรณาธิการ: [อีเมล] โทร. [หมายเลข]'}</div></footer></div>
-</div><div class="proto-toast" role="status" lang="th"></div><script src="assets/proto.js"></script></body></html>'''
+</div><div class="proto-toast" role="status" lang="th"></div><script src="assets/proto.js"></script>{'<script src="assets/hospital-data.js"></script><script src="assets/hospital.js"></script>' if is_home else ""}</body></html>'''
     (ROOT / fname).write_text(html)
 
 def crumbs(*items):
@@ -168,3 +177,5 @@ article('article-en.html', 'en', 'Effect of Home Visits on Medication Adherence 
   'schizophrenia, home visit, medication adherence, community psychiatry',
   [('Objective:', 'Sample text. State the question the study answers.'), ('Methods:', 'Sample text. State the design, participants, instruments and analysis.'), ('Results:', 'Sample text. Report the main results with statistics. This prototype contains no real findings.'), ('Conclusion:', 'Sample text. State the conclusion and its use in practice.')],
   language('en'))
+
+(ROOT / 'CONFIRM.md').write_text('# ข้อความที่กองบรรณาธิการต้องยืนยัน\n\nข้อความเหล่านี้เป็นค่าตัวอย่างในต้นแบบ\n\n' + ''.join(f'- [ ] {re.sub("<[^>]+>", " ", s)}\n' for s in TO_CONFIRM))

@@ -1,6 +1,5 @@
 /* ใช้เฉพาะต้นแบบ ไม่ต้องอัปโหลดขึ้น ThaiJO */
-.proto-bar { position: sticky; top: 0; z-index: 1000; background: #fff4d6; color: #5c4300; font: 600 15px/1.5 'IBM Plex Sans Thai', 'Sukhumvit Set', sans-serif; padding: 7px 16px; text-align: center; }
-.draft { background: #fff4d6; border-bottom: 2px dotted #a16207; }
+.proto-bar { position: sticky; top: 0; z-index: 1000; background: #17302a; color: #fff; font: 400 15px/1.5 'IBM Plex Sans Thai', 'Sukhumvit Set', sans-serif; padding: 7px 16px; text-align: center; }
 .proto-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #17302a; color: #fff; padding: 12px 20px; border-radius: 8px; font: 16px/1.5 'IBM Plex Sans Thai', 'Sukhumvit Set', sans-serif; width: max-content; max-width: calc(100vw - 72px); }
 .proto-toast:empty { display: none; }
 

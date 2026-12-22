@@ -1,9 +1,9 @@
 /* วารสารจิตเวชและสุขภาพจิตเลยราชนครินทร์ : ใช้ทับธีมเริ่มต้นของ OJS 3.3 (Website > Appearance > Advanced > Journal style sheet) */
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap');
 
 :root {
-  --pine: #0b5a48; --pine-dark: #084437; --leaf: #047857; --mist: #e9f0f3; --sky: #d5e5ec;
-  --ink: #17302a; --soft: #4d625b; --line: #d3dfdd; --card: #fff;
+  --pine: #0b5a48; --pine-dark: #084437; --leaf: #047857; --mist: #f1f5f3; --sky: #d5e5ec;
+  --ink: #17302a; --soft: #4d625b; --line: #d3dfdd; --card: #fff; --sun: #ffd166;
   --display: 'IBM Plex Sans Thai', 'Sukhumvit Set', 'Noto Sans Thai', system-ui, sans-serif;
   --text: 'IBM Plex Sans Thai', 'Sukhumvit Set', 'Noto Sans Thai', system-ui, sans-serif;
 }
@@ -15,21 +15,23 @@ a { color: var(--leaf); text-underline-offset: 3px; }
 a:hover, a:focus { color: var(--pine-dark); }
 :focus-visible { outline: 3px solid #0284c7 !important; outline-offset: 2px; }
 
-/* ส่วนหัว: สันเขาหน้าสุดเป็นสีเดียวกับแถบเมนู */
-.pkp_structure_head { background: linear-gradient(#dcebf2, #f2f6f5 85%); border: 0; }
-.pkp_head_wrapper { width: auto; max-width: none; padding: 0; position: relative; }
-.pkp_site_name_wrapper { width: auto; height: auto; padding: 44px 24px 124px; position: relative; text-align: left;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 150' preserveAspectRatio='none'%3E%3Cpath fill='%23bcd6db' d='M0 96 L130 78 L250 40 L330 30 L720 28 L790 48 L900 82 L1080 66 L1200 36 L1500 32 L1600 60 V150 H0Z'/%3E%3Cpath fill='%2374a99d' d='M0 120 L180 98 L420 108 L620 78 L700 66 L1010 64 L1090 84 L1240 104 L1420 88 L1600 102 V150 H0Z'/%3E%3Cpath fill='%230b5a48' d='M0 134 L220 124 L470 134 L760 116 L980 126 L1210 112 L1390 110 L1600 128 V150 H0Z'/%3E%3C/svg%3E") bottom / 100% 120px no-repeat; }
-.pkp_site_name { max-width: 1160px; margin: 0 auto; padding: 0; white-space: normal; text-align: left; position: static; overflow: visible; }
-.pkp_site_name .is_text { display: block; font: 600 34px/1.4 var(--display); color: var(--pine-dark); padding: 0; text-decoration: none; }
-.pkp_site_name .is_text small { display: block; font: 400 17px/1.5 var(--text); color: var(--soft); }
-.pkp_site_nav_menu { background: var(--pine); }
-.pkp_navigation_primary_row { background: var(--pine); padding: 0 24px; max-width: 1208px; margin: 0 auto; box-sizing: border-box; }
+/* ส่วนหัว: แผงเขียวเข้มตัดเฉียงกับภาพโรงพยาบาล ใช้ CSS อย่างเดียว บน ThaiJO ให้เปลี่ยน url เป็นที่อยู่ของภาพที่อัปโหลดแล้ว */
+.pkp_structure_head { background: var(--pine-dark); border: 0; }
+.pkp_head_wrapper, .has_site_logo .pkp_head_wrapper { width: auto; max-width: none; padding: 0; position: relative; display: flex; flex-direction: column; }
+.pkp_head_wrapper::before, .pkp_head_wrapper::after { display: none; }
+.pkp_site_name_wrapper { float: none; align-self: stretch; width: 100%; max-width: none; height: auto; margin: 0; box-sizing: border-box; padding: 32px 24px; position: relative; text-align: left; overflow: hidden; }
+.pkp_site_name_wrapper::after, .jl-stage { content: ''; display: block; position: absolute; inset: 0 0 0 auto; width: 46%; clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%); }
+.pkp_site_name_wrapper::after { background: url('assets/hospital.webp') 40% 30% / cover; pointer-events: none; }
+.pkp_site_name { float: none; left: 0; right: 0; width: auto; max-width: 1240px; margin: 0 auto; padding: 0; white-space: normal; text-align: left; position: relative; z-index: 1; overflow: visible; }
+.pkp_site_name .is_text { display: block; width: fit-content; font: 700 26px/1.45 var(--display); color: #fff; padding: 0; text-decoration: none; }
+.pkp_site_name .is_text small { display: block; font: 400 16px/1.6 var(--text); color: #b9d9cd; }
+.pkp_site_nav_menu { background: #063529; width: 100%; max-width: none; box-sizing: border-box; margin: 0; }
+.pkp_navigation_primary_row { background: none; padding: 0; margin: 0; }
 .pkp_navigation_primary_wrapper { padding: 0; }
-.pkp_navigation_primary > li > a, .pkp_navigation_search_wrapper .pkp_search_desktop, .pkp_navigation_user > li > a { font: 600 16px/1.4 var(--text); color: #fff; text-decoration: none; }
+.pkp_navigation_primary > li > a, .pkp_navigation_search_wrapper .pkp_search_desktop, .pkp_navigation_user > li > a { font: 500 16px/1.4 var(--text); color: #fff; text-decoration: none; }
 .pkp_site_nav_toggle > span { border-color: #fff; }
 .pkp_site_nav_toggle > span::before, .pkp_site_nav_toggle > span::after { background: #fff; }
-.pkp_navigation_primary > li > a[aria-current] { box-shadow: inset 0 -3px #a7e3cc; }
+.pkp_navigation_primary > li > a[aria-current] { box-shadow: inset 0 -3px var(--sun); }
 
 /* เนื้อหาและแถบข้าง */
 .pkp_structure_content { background: transparent; }
@@ -100,7 +102,7 @@ a:hover, a:focus { color: var(--pine-dark); }
 .pkp_footer_content a { color: #a7e3cc; }
 
 @media (min-width: 992px) {
-  .pkp_structure_content { width: 1160px; max-width: calc(100% - 48px); padding: 36px 0 48px; display: flex; gap: 40px; align-items: flex-start; }
+  .pkp_structure_content { width: 1240px; max-width: calc(100% - 48px); padding: 36px 0 48px; display: flex; gap: 40px; align-items: flex-start; }
   .pkp_structure_content::before, .pkp_structure_content::after { display: none; }
   .pkp_structure_main { flex: 1; min-width: 0; width: auto; float: none; padding: 0; }
   .pkp_structure_main > .page, .pkp_structure_main > .page_index_journal { background: var(--card); border-radius: 12px; padding: 36px 40px 44px; }
@@ -111,19 +113,12 @@ a:hover, a:focus { color: var(--pine-dark); }
   .pkp_navigation_primary > li > a:hover, .pkp_navigation_primary > li > a:focus, .pkp_navigation_search_wrapper a:hover, .pkp_navigation_search_wrapper a:focus { color: #fff; background: transparent; text-decoration: underline; }
   .pkp_navigation_search_wrapper a { margin: 0; padding: 14px 0; border: 0; color: #fff; display: block; }
   .pkp_navigation_primary_wrapper { width: auto; }
-  .pkp_head_wrapper, .has_site_logo .pkp_head_wrapper { width: auto; padding-top: 0; }
   .obj_article_details .row { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 40px; }
   .obj_article_details .row::before, .obj_article_details .row::after { display: none; }
   .pkp_navigation_primary_wrapper { display: flex; justify-content: space-between; align-items: center; }
   .pkp_navigation_primary_wrapper::before, .pkp_navigation_primary_wrapper::after { display: none; }
   .pkp_navigation_search_wrapper { float: none; }
-  .pkp_navigation_user_wrapper { top: 10px; right: max(24px, calc((100% - 1160px) / 2)); left: auto; transform: none; padding: 0; width: auto; }
-  .pkp_navigation_user { width: auto; }
-  .pkp_navigation_user > li > a, .pkp_navigation_user > li > a:hover, .pkp_navigation_user > li > a:focus { color: var(--pine-dark); }
-  .obj_issue_toc .heading { display: grid; grid-template-columns: 210px 1fr; column-gap: 32px; margin-top: 16px; }
   .obj_issue_toc .heading::before, .obj_issue_toc .heading::after { display: none; }
-  .obj_issue_toc .cover { float: none; width: auto; grid-row: span 2; margin: 0; }
-  .obj_issue_toc .heading { grid-template-rows: auto 1fr; }
   .obj_issue_toc .heading .description, .obj_issue_toc .heading .published { float: none; width: auto; margin: 0; }
 }
 @media (max-width: 991px) {
@@ -132,8 +127,6 @@ a:hover, a:focus { color: var(--pine-dark); }
   .pkp_structure_main { width: auto; float: none; padding: 0; }
   .pkp_structure_main > .page, .pkp_structure_main > .page_index_journal { background: var(--card); padding: 24px 18px 32px; }
   .pkp_structure_sidebar { width: auto; float: none; padding: 24px 18px 0; }
-  .pkp_site_name_wrapper { padding: 20px 76px 92px 18px; background-size: 100% 76px; }
-  .pkp_site_name .is_text { font-size: 23px; } .pkp_site_name .is_text small { font-size: 15px; }
   .pkp_site_nav_toggle { position: absolute; top: 18px; right: 14px; left: auto; width: 48px; height: 48px; transform: none; border-radius: 8px; background-color: var(--pine); }
   .pkp_site_nav_menu { position: static; width: auto; padding: 8px 18px 16px; }
   .pkp_navigation_primary_row { padding: 0; }
@@ -142,4 +135,69 @@ a:hover, a:focus { color: var(--pine-dark); }
   .obj_issue_toc .cover { display: block; float: none; width: 180px; margin: 12px 0 20px; }
   .jl-table thead { display: none; } .jl-table tr { display: block; border-bottom: 1px solid var(--line); padding: 10px 0; }
   .jl-table th, .jl-table td, .jl-table tbody th { display: block; width: auto; border: 0; padding: 2px 0; }
+}
+
+/* หน้าแรก: ชื่อวารสารขึ้นเป็นภาพเปิด เมนูอยู่ด้านบน */
+.pkp_page_index .pkp_head_wrapper { flex-direction: column-reverse; }
+.pkp_page_index .pkp_site_name .is_text { font-size: 50px; line-height: 1.32; }
+.pkp_page_index .pkp_site_name .is_text small { margin-top: 16px; font-size: 17px; max-width: 330px; }
+.pkp_page_index .pkp_site_name_wrapper::after { background-position: 40% 40%; }
+.jl-3d .pkp_site_name_wrapper::after { display: none; }
+.jl-hero-actions { max-width: 1240px; margin: 32px auto 0; display: flex; flex-wrap: wrap; gap: 12px; position: relative; z-index: 1; }
+.jl-hero-actions a { font: 600 17px/1.5 var(--text); padding: 13px 24px; border-radius: 6px; text-decoration: none; color: #fff; border: 1px solid #7fb5a2; }
+.jl-hero-actions a:hover { background: #0b5a48; color: #fff; }
+.jl-hero-actions .jl-hero-main { background: var(--sun); border-color: var(--sun); color: var(--ink); }
+.jl-hero-actions .jl-hero-main:hover { background: #ffdd8c; color: var(--ink); }
+.jl-stage canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
+.jl-stage-tools { display: none; position: absolute; right: max(24px, calc(50vw - 620px)); bottom: 20px; gap: 4px; padding: 4px; border-radius: 8px; background: #fff; box-shadow: 0 6px 20px rgb(8 68 55 / .3); }
+.jl-3d .jl-stage-tools { display: flex; }
+.jl-stage-tools button { font: 600 16px/1.4 var(--text); color: var(--pine-dark); background: transparent; border: 0; border-radius: 6px; min-width: 44px; min-height: 44px; padding: 0 12px; cursor: pointer; white-space: nowrap; }
+.jl-stage-tools button:hover { background: var(--mist); }
+
+/* ปกวารสารเอียงรับเมาส์ */
+.obj_issue_toc .cover { perspective: 900px; }
+.obj_issue_toc .cover img { transition: transform .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s; transform-origin: left center; }
+.obj_issue_toc .cover:hover img, .obj_issue_toc .cover:focus img { transform: rotateY(-14deg) translateY(-4px); box-shadow: 18px 18px 32px rgb(8 68 55 / .28); }
+
+@media (min-width: 992px) {
+  .pkp_site_nav_menu { display: flex; padding: 0 max(24px, calc(50% - 620px)); }
+  .pkp_navigation_primary_row { flex: 1; }
+  .pkp_navigation_primary_wrapper { gap: 28px; }
+  .pkp_navigation_user_wrapper { position: static; transform: none; width: auto; padding: 0; margin-left: 28px; }
+  .pkp_navigation_user { width: auto; display: flex; gap: 24px; }
+  .pkp_navigation_user > li, .pkp_navigation_user > li > a { margin: 0; }
+  .pkp_navigation_user > li > a { padding: 14px 0; border: 0; display: block; }
+  .pkp_navigation_user > li > a:hover, .pkp_navigation_user > li > a:focus { color: #fff; background: transparent; text-decoration: underline; }
+  .pkp_page_index .pkp_site_name_wrapper { height: clamp(580px, 42vw, 700px); box-sizing: border-box; padding: 76px 24px 0; }
+  .pkp_page_index .pkp_site_name .is_text { max-width: 350px; }
+  .pkp_page_index .pkp_site_name_wrapper::after, .jl-stage { width: 68%; clip-path: polygon(27% 0, 100% 0, 100% 100%, 9% 100%); }
+  .obj_issue_toc { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 0 44px; align-items: start; }
+  .obj_issue_toc .cover { float: none; width: auto; margin: 0 0 24px; }
+  .obj_issue_toc .section:first-child > h2, .obj_issue_toc .section:first-child > h3 { margin-top: 0; }
+  /* ปกลอยทับขอบล่างของภาพเปิด ส่วนชื่อฉบับและรายการบทความอยู่คอลัมน์ขวา */
+  .pkp_structure_main > .page_index_journal { background: none; padding: 0; border-radius: 0; }
+  .pkp_page_index .current_issue { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 0 48px; align-items: start; }
+  .pkp_page_index .current_issue > *, .pkp_page_index .obj_issue_toc > .sections { grid-column: 2; }
+  .pkp_page_index .obj_issue_toc { display: contents; }
+  .pkp_page_index .obj_issue_toc > .heading { grid-column: 1; grid-row: 1 / span 3; margin: -92px 0 0; position: relative; z-index: 3; }
+  .pkp_page_index .current_issue > h2 { margin: 0; font-size: 17px; color: var(--leaf); }
+  .pkp_page_index .current_issue_title { font-size: 27px; margin-bottom: 24px; }
+}
+@media (max-width: 991px) {
+  .pkp_site_name_wrapper { padding: 20px 76px 20px 18px; }
+  .pkp_site_name_wrapper::after { display: none; }
+  .pkp_site_name .is_text { font-size: 21px; } .pkp_site_name .is_text small { font-size: 15px; }
+  .pkp_page_index .pkp_head_wrapper { flex-direction: column; }
+  .pkp_page_index .pkp_site_name_wrapper { padding: 28px 18px calc(min(66vw, 420px) + 28px); }
+  .pkp_page_index .pkp_site_name .is_text { font-size: 35px; max-width: 250px; }
+  .jl-hero-actions { margin-top: 24px; }
+  .pkp_page_index .pkp_site_name_wrapper::after, .jl-stage { display: block; inset: auto 0 0; width: auto; height: min(66vw, 420px); clip-path: polygon(0 12%, 100% 0, 100% 100%, 0 100%); }
+  .jl-stage-tools { right: 14px; bottom: 14px; }
+  /* เปิดเมนูแล้วซ่อนภาพกับปุ่ม ให้เห็นเมนูทันทีบนจอสั้น */
+  .pkp_head_wrapper:has(.pkp_site_nav_menu--isOpen) .pkp_site_name_wrapper { padding-bottom: 20px; }
+  .pkp_head_wrapper:has(.pkp_site_nav_menu--isOpen) :is(.jl-stage, .jl-hero-actions), .pkp_head_wrapper:has(.pkp_site_nav_menu--isOpen) .pkp_site_name_wrapper::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .obj_issue_toc .cover img { transition: none; }
+  .obj_issue_toc .cover:hover img { transform: none; }
 }
