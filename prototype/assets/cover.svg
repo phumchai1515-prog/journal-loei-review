@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 594" font-family="'IBM Plex Sans Thai', 'Sukhumvit Set', 'Noto Sans Thai', sans-serif">
+<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#cfe3ec"/><stop offset="1" stop-color="#f7f4e9"/></linearGradient></defs>
+<rect width="420" height="594" fill="url(#g)"/>
+<path fill="#bcd6db" d="M0 372 L60 340 L100 296 L300 292 L340 336 L420 366 V594 H0Z"/>
+<path fill="#74a99d" d="M0 430 L90 402 L190 414 L250 368 L380 364 L420 392 V594 H0Z"/>
+<path fill="#0b5a48" d="M0 486 L120 458 L230 474 L330 442 L420 462 V594 H0Z"/>
+<g fill="#084437"><text x="32" y="72" font-size="27" font-weight="600">วารสารจิตเวชและ</text><text x="32" y="110" font-size="27" font-weight="600">สุขภาพจิต</text><text x="32" y="148" font-size="27" font-weight="600">เลยราชนครินทร์</text></g>
+<g fill="#fff"><text x="32" y="534" font-size="21" font-weight="600">ปีที่ 1 ฉบับที่ 1</text><text x="32" y="562" font-size="17">กรกฎาคม – กันยายน 2570</text></g>
+</svg>

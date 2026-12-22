@@ -1,0 +1,145 @@
+/* วารสารจิตเวชและสุขภาพจิตเลยราชนครินทร์ : ใช้ทับธีมเริ่มต้นของ OJS 3.3 (Website > Appearance > Advanced > Journal style sheet) */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap');
+
+:root {
+  --pine: #0b5a48; --pine-dark: #084437; --leaf: #047857; --mist: #e9f0f3; --sky: #d5e5ec;
+  --ink: #17302a; --soft: #4d625b; --line: #d3dfdd; --card: #fff;
+  --display: 'IBM Plex Sans Thai', 'Sukhumvit Set', 'Noto Sans Thai', system-ui, sans-serif;
+  --text: 'IBM Plex Sans Thai', 'Sukhumvit Set', 'Noto Sans Thai', system-ui, sans-serif;
+}
+html, body, .pkp_structure_page { background: var(--mist); }
+body, input, button, select, textarea, .pkp_structure_page { font-family: var(--text); color: var(--ink); }
+body { font-size: 17px; line-height: 1.7; }
+h1, h2, h3, h4, .pkp_structure_main h1, .pkp_structure_main h2, .pkp_structure_main h3 { font-family: var(--display); font-weight: 600; color: var(--ink); line-height: 1.45; text-wrap: balance; }
+a { color: var(--leaf); text-underline-offset: 3px; }
+a:hover, a:focus { color: var(--pine-dark); }
+:focus-visible { outline: 3px solid #0284c7 !important; outline-offset: 2px; }
+
+/* ส่วนหัว: สันเขาหน้าสุดเป็นสีเดียวกับแถบเมนู */
+.pkp_structure_head { background: linear-gradient(#dcebf2, #f2f6f5 85%); border: 0; }
+.pkp_head_wrapper { width: auto; max-width: none; padding: 0; position: relative; }
+.pkp_site_name_wrapper { width: auto; height: auto; padding: 44px 24px 124px; position: relative; text-align: left;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 150' preserveAspectRatio='none'%3E%3Cpath fill='%23bcd6db' d='M0 96 L130 78 L250 40 L330 30 L720 28 L790 48 L900 82 L1080 66 L1200 36 L1500 32 L1600 60 V150 H0Z'/%3E%3Cpath fill='%2374a99d' d='M0 120 L180 98 L420 108 L620 78 L700 66 L1010 64 L1090 84 L1240 104 L1420 88 L1600 102 V150 H0Z'/%3E%3Cpath fill='%230b5a48' d='M0 134 L220 124 L470 134 L760 116 L980 126 L1210 112 L1390 110 L1600 128 V150 H0Z'/%3E%3C/svg%3E") bottom / 100% 120px no-repeat; }
+.pkp_site_name { max-width: 1160px; margin: 0 auto; padding: 0; white-space: normal; text-align: left; position: static; overflow: visible; }
+.pkp_site_name .is_text { display: block; font: 600 34px/1.4 var(--display); color: var(--pine-dark); padding: 0; text-decoration: none; }
+.pkp_site_name .is_text small { display: block; font: 400 17px/1.5 var(--text); color: var(--soft); }
+.pkp_site_nav_menu { background: var(--pine); }
+.pkp_navigation_primary_row { background: var(--pine); padding: 0 24px; max-width: 1208px; margin: 0 auto; box-sizing: border-box; }
+.pkp_navigation_primary_wrapper { padding: 0; }
+.pkp_navigation_primary > li > a, .pkp_navigation_search_wrapper .pkp_search_desktop, .pkp_navigation_user > li > a { font: 600 16px/1.4 var(--text); color: #fff; text-decoration: none; }
+.pkp_site_nav_toggle > span { border-color: #fff; }
+.pkp_site_nav_toggle > span::before, .pkp_site_nav_toggle > span::after { background: #fff; }
+.pkp_navigation_primary > li > a[aria-current] { box-shadow: inset 0 -3px #a7e3cc; }
+
+/* เนื้อหาและแถบข้าง */
+.pkp_structure_content { background: transparent; }
+.pkp_structure_main::before, .pkp_structure_main::after { display: none !important; }
+.pkp_structure_main h1 { font-size: 30px; margin: 0 0 20px; }
+.pkp_structure_main h2 { font-size: 22px; margin: 36px 0 10px; }
+.pkp_structure_main h3 { font-size: 18px; margin: 22px 0 6px; }
+.pkp_structure_main .page > ul, .pkp_structure_main .page > ol { margin: 0 0 16px; padding-left: 24px; }
+.pkp_structure_main p { margin: 0 0 14px; line-height: 1.75; max-width: 68ch; }
+.pkp_structure_main ul, .pkp_structure_main ol { line-height: 1.75; }
+.cmp_breadcrumbs { font-size: 15px; }
+.pkp_block { padding: 0 0 28px; font-size: 16px; line-height: 1.65; }
+.pkp_block .title { font: 600 18px/1.4 var(--display); color: var(--ink); text-transform: none; margin: 0 0 8px; }
+.pkp_block .content ul li { padding: 5px 0; }
+.block_make_submission a, .jl-button, .obj_galley_link { font: 600 16px/1.4 var(--text); border-radius: 8px; border: 1px solid var(--leaf); background: var(--leaf); color: #fff; padding: 11px 18px; height: auto; display: inline-block; text-decoration: none; box-shadow: none; }
+.obj_galley_link { background: transparent; color: var(--leaf); padding: 8px 14px; }
+.block_make_submission a:hover, .block_make_submission a:focus, .jl-button:hover, .jl-button:focus, .obj_galley_link:hover, .obj_galley_link:focus { background: var(--pine-dark); border-color: var(--pine-dark); color: #fff; }
+
+/* ฉบับและรายการบทความ */
+.current_issue > h2 { margin-top: 0; }
+.current_issue_title { font: 600 24px/1.5 var(--display); }
+.obj_issue_toc .cover img { display: block; width: 100%; height: auto; border-radius: 4px; box-shadow: 0 10px 24px rgb(8 68 55 / .18); }
+.obj_issue_toc .section > h2, .obj_issue_toc .section > h3 { font-size: 20px; background: none; padding: 0 0 8px; margin: 32px 0 0; border-bottom: 2px solid var(--pine); }
+.obj_issue_toc .section > h2::before, .obj_issue_toc .section > h3::before, .obj_issue_toc .sections::before { display: none; }
+.cmp_article_list { margin: 0; padding: 0; }
+.cmp_article_list > li { margin: 0; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.obj_article_summary > .title { font: 600 18px/1.6 var(--display); margin: 0; }
+.obj_article_summary > .title a { color: var(--ink); text-decoration: none; }
+.obj_article_summary > .title a:hover { color: var(--leaf); text-decoration: underline; }
+.obj_article_summary .meta { font-size: 16px; color: var(--soft); padding-top: 4px; }
+.obj_article_summary .galleys_links { margin-top: 10px; }
+.read_more { font-weight: 600; }
+
+/* หน้าบทความ */
+.obj_article_details > .page_title { font-size: 28px; }
+.obj_article_details .authors .name { font-weight: 600; font-size: 17px; }
+.obj_article_details .authors .affiliation { font-size: 16px; color: var(--soft); }
+.obj_article_details .label, .obj_article_details .main_entry .item > .label { font: 600 20px/1.45 var(--display); color: var(--ink); text-transform: none; }
+.obj_article_details .references .value { font-size: 16px; line-height: 1.7; }
+.obj_article_details .row { border-color: var(--line); }
+
+/* ใช้ในเนื้อหาที่กองบรรณาธิการกรอกเอง */
+.jl-table { width: 100%; border-collapse: collapse; margin: 8px 0 20px; }
+.jl-table th, .jl-table td { text-align: left; vertical-align: top; padding: 12px 14px 12px 0; border-bottom: 1px solid var(--line); line-height: 1.6; }
+.jl-table thead th { color: var(--soft); font-weight: 600; font-size: 16px; }
+.jl-table tbody th { font-weight: 600; width: 34%; }
+
+/* ล้างเส้นและระยะลอยของธีมเดิม */
+.obj_issue_toc .sections:not(:first-child) { margin-top: 0; }
+.obj_issue_toc .section, .obj_issue_toc .galleys { margin: 0; padding: 0; }
+.obj_issue_toc .section > h2, .obj_issue_toc .section > h3 { display: block; left: 0; font-weight: 600; color: var(--ink); }
+.obj_issue_toc .section::before, .obj_issue_toc .galleys::before { display: none; }
+.obj_article_details > .page_title { font-family: var(--display); font-weight: 600; line-height: 1.5; }
+.obj_article_details .row { margin: 24px 0 0; border: 0; border-top: 1px solid var(--line); }
+.obj_article_details .main_entry, .obj_article_details .entry_details { float: none; width: auto; margin: 0; border: 0; }
+.obj_article_details .main_entry .item, .obj_article_details .entry_details .item { margin: 0; padding: 20px 0 0; border: 0; }
+.obj_article_details .main_entry .item .label { margin: 0 0 8px; }
+.obj_article_details .main_entry .item.keywords .label, .obj_article_details .main_entry .item.doi .label { display: block; font-size: 20px; }
+.obj_article_details .entry_details .item .label { font: 600 16px/1.5 var(--text); color: var(--soft); }
+.obj_article_details .cover_image img { display: block; width: 100%; max-width: 200px; height: auto; border-radius: 4px; }
+.cmp_breadcrumbs ol { margin: 0 0 20px; padding: 0; font-size: 15px; }
+.cmp_breadcrumbs .current, .cmp_breadcrumbs .separator, .obj_article_summary .pages { color: var(--soft); }
+
+.jl-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+
+.pkp_structure_footer_wrapper { background: var(--pine-dark); }
+.pkp_footer_content { color: #e4f1ec; font-size: 16px; line-height: 1.7; padding: 32px 0; }
+.pkp_footer_content a { color: #a7e3cc; }
+
+@media (min-width: 992px) {
+  .pkp_structure_content { width: 1160px; max-width: calc(100% - 48px); padding: 36px 0 48px; display: flex; gap: 40px; align-items: flex-start; }
+  .pkp_structure_content::before, .pkp_structure_content::after { display: none; }
+  .pkp_structure_main { flex: 1; min-width: 0; width: auto; float: none; padding: 0; }
+  .pkp_structure_main > .page, .pkp_structure_main > .page_index_journal { background: var(--card); border-radius: 12px; padding: 36px 40px 44px; }
+  .pkp_structure_sidebar { width: 270px; float: none; flex: none; padding-top: 12px; }
+  .pkp_navigation_primary > li > a { padding: 14px 0; margin: 0; border: 0; display: block; }
+  .pkp_navigation_primary > li:first-child > a, .pkp_navigation_primary > li:last-child > a { margin: 0; }
+  .pkp_navigation_primary { display: flex; gap: 28px; }
+  .pkp_navigation_primary > li > a:hover, .pkp_navigation_primary > li > a:focus, .pkp_navigation_search_wrapper a:hover, .pkp_navigation_search_wrapper a:focus { color: #fff; background: transparent; text-decoration: underline; }
+  .pkp_navigation_search_wrapper a { margin: 0; padding: 14px 0; border: 0; color: #fff; display: block; }
+  .pkp_navigation_primary_wrapper { width: auto; }
+  .pkp_head_wrapper, .has_site_logo .pkp_head_wrapper { width: auto; padding-top: 0; }
+  .obj_article_details .row { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 40px; }
+  .obj_article_details .row::before, .obj_article_details .row::after { display: none; }
+  .pkp_navigation_primary_wrapper { display: flex; justify-content: space-between; align-items: center; }
+  .pkp_navigation_primary_wrapper::before, .pkp_navigation_primary_wrapper::after { display: none; }
+  .pkp_navigation_search_wrapper { float: none; }
+  .pkp_navigation_user_wrapper { top: 10px; right: max(24px, calc((100% - 1160px) / 2)); left: auto; transform: none; padding: 0; width: auto; }
+  .pkp_navigation_user { width: auto; }
+  .pkp_navigation_user > li > a, .pkp_navigation_user > li > a:hover, .pkp_navigation_user > li > a:focus { color: var(--pine-dark); }
+  .obj_issue_toc .heading { display: grid; grid-template-columns: 210px 1fr; column-gap: 32px; margin-top: 16px; }
+  .obj_issue_toc .heading::before, .obj_issue_toc .heading::after { display: none; }
+  .obj_issue_toc .cover { float: none; width: auto; grid-row: span 2; margin: 0; }
+  .obj_issue_toc .heading { grid-template-rows: auto 1fr; }
+  .obj_issue_toc .heading .description, .obj_issue_toc .heading .published { float: none; width: auto; margin: 0; }
+}
+@media (max-width: 991px) {
+  .pkp_footer_content { padding: 28px 18px; }
+  .pkp_structure_content { width: auto; max-width: 720px; margin: 0 auto; padding: 0; }
+  .pkp_structure_main { width: auto; float: none; padding: 0; }
+  .pkp_structure_main > .page, .pkp_structure_main > .page_index_journal { background: var(--card); padding: 24px 18px 32px; }
+  .pkp_structure_sidebar { width: auto; float: none; padding: 24px 18px 0; }
+  .pkp_site_name_wrapper { padding: 20px 76px 92px 18px; background-size: 100% 76px; }
+  .pkp_site_name .is_text { font-size: 23px; } .pkp_site_name .is_text small { font-size: 15px; }
+  .pkp_site_nav_toggle { position: absolute; top: 18px; right: 14px; left: auto; width: 48px; height: 48px; transform: none; border-radius: 8px; background-color: var(--pine); }
+  .pkp_site_nav_menu { position: static; width: auto; padding: 8px 18px 16px; }
+  .pkp_navigation_primary_row { padding: 0; }
+  .pkp_navigation_primary > li > a, .pkp_navigation_user > li > a, .pkp_search_desktop { display: block; padding: 10px 0; }
+  .pkp_structure_main h1, .obj_article_details > .page_title { font-size: 24px; }
+  .obj_issue_toc .cover { display: block; float: none; width: 180px; margin: 12px 0 20px; }
+  .jl-table thead { display: none; } .jl-table tr { display: block; border-bottom: 1px solid var(--line); padding: 10px 0; }
+  .jl-table th, .jl-table td, .jl-table tbody th { display: block; width: auto; border: 0; padding: 2px 0; }
+}

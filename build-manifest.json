@@ -1,0 +1,11 @@
+{
+  "journey": "journal-loei-ui",
+  "inputSHA256": "08e5224e4f250a0d9572c8155fc4e1772f59de0468f99cc9e7d420c5fab4358c",
+  "frameworkSHA256": {
+    "build.py": "8d9ccd248e270bb6d97f41732635c24543ead437f17a76c6c1dedfadfae557c0",
+    "journey.js": "c38c5c6326a8e1938cbce2806447b64d96f9df8edffdfb18138afa248df1b9bc",
+    "journey.css": "d31f781fda1b10947d8ae9d3574413e04ce74450d46ed495a476824a4f993906",
+    "mona-sans.woff2": "62e40f6e14e5bbb97132b4513a4d97319ab6aaa46996cf46c7a9f357edadb662"
+  },
+  "screenshots": 26
+}
